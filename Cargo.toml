@@ -51,12 +51,12 @@ opt-level = 0
 [dependencies]
 
 staticfilemap = { version = "0.8.0", default-features = false, features = ["zstd", "multithread"] }
-editpe = { version = "0.2.3", default-features = false, features = ["std", "images"] }
+editpe = { version = "0.2.4", default-features = false, features = ["std", "images"] }
 
 clap = { version = "=4.5.21", features = ["std", "color", "suggestions", "derive", "unicode", "wrap_help"] }
 color-backtrace = "0.5.1"
-console = "0.16.3"
-indicatif = "0.18.4"
+console = "=0.16.7"
+indicatif = "=0.18.4"
 jwalk = "0.8.1"
 path-slash = "0.2.1"
 rand = "0.9.2"
@@ -69,9 +69,20 @@ zstd = { version = "0.13.3", default-features = false, features = ["zstdmt", "zd
 image = { version = "=0.25.6", default-features = false, features = ["ico", "jpeg", "png"] }
 
 indexmap = "=2.11.4"
+getrandom = "=0.3.1"
+
+[target.'cfg(windows)'.dependencies]
+
+anstyle-query = "=1.1.5"
+anstyle-wincon = "=3.0.11"
+
+[target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
+
+js-sys = "=0.3.105"
 
 [build-dependencies]
 
 jwalk = "0.8.1"
 which = "8.0.2"
 tar = "0.4.45"
+jobserver = "=0.1.32"

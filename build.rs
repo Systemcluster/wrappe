@@ -87,8 +87,9 @@ fn compile_runner(starter_dir: &Path, target: &str, out_dir: &str) -> bool {
         command.env_remove("CC");
         command.env_remove("CXX");
         command.env_remove("AR");
+        command.env_remove("CFLAGS");
     }
-    for set in &["CC", "CXX", "AR"] {
+    for set in &["CC", "CXX", "AR", "CFLAGS"] {
         if let Ok(var) = var(format!("WRAPPE_TARGET_{}_{}", set, target)) {
             command.env(set, var);
         }
