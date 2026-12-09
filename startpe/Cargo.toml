@@ -52,3 +52,7 @@ windows-sys = { version = "0.60.2", features = ["Win32_Foundation", "Win32_Syste
 [target.'cfg(target_os = "linux")'.dependencies]
 
 procfs = { version = "0.18.0", default-features = false, optional = true }
+
+[build-dependencies]
+
+jobserver = "=0.1.32"

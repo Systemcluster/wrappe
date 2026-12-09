@@ -24,7 +24,7 @@ With wrappe you can distribute your application and its files as a single execut
 
 A snapshot build of the latest version can be found on the [release page](https://github.com/Systemcluster/wrappe/releases).
 
-Snapshot builds contain runners for Windows (`x86_64-pc-windows-gnu`), macOS (`x86_64-apple-darwin` and `aarch64-apple-darwin`) and Linux (`x86_64-unknown-linux-musl`), allowing packing for these platforms without additional setup.
+Snapshot builds contain runners for Windows (`x86_64-pc-windows-gnu`) compatible with Windows 7+, macOS (`x86_64-apple-darwin` and `aarch64-apple-darwin`) compatible with macOS 12.3+, and Linux (`x86_64-unknown-linux-musl` and `aarch64-unknown-linux-musl`) compatible with kernel 4.19+, allowing packing for these platforms without additional setup.
 
 Alternatively wrappe can be installed with `cargo`, see the [compilation](#compilation) section for more info on how to compile wrappe with additional runners for other platforms.
 
@@ -245,7 +245,7 @@ Target-specific [rustflags](https://doc.rust-lang.org/cargo/reference/config.htm
 
 Additional targets need to be available to `cargo` for cross compilation. Targets can be installed with `rustup`, for example `rustup target add x86_64-unknown-linux-musl`.
 
-Some cross compilation targets require certain `AR`, `CC` and `CXX` environment variables to be set. Target-specific `AR`, `CC` and `CXX` can be configured through the `WRAPPE_TARGET_{AR|CC|CXX}_{target triple}` environment variables.
+Some cross compilation targets require certain `AR`, `CC`, `CXX` and `CFLAGS` environment variables to be set. Target-specific `AR`, `CC` and `CXX` can be configured through the `WRAPPE_TARGET_{AR|CC|CXX|CFLAGS}_{target triple}` environment variables.
 
 Cross compilation of additional runners can alternatively be performed through [cross](https://github.com/rust-embedded/cross) when available and the `WRAPPE_USE_CROSS` environment variable is set to `true`.
 
